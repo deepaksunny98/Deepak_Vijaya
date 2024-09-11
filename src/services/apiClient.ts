@@ -1,4 +1,4 @@
-import axios, { AxiosProxyConfig } from "axios";
+import axios, { AxiosProxyConfig, AxiosRequestConfig } from "axios";
 
 const axiosInstance = axios.create({
 	baseURL: "https://fakestoreapi.com",
@@ -10,7 +10,7 @@ class APIClient<T> {
 		this.endpoint = endpoint;
 	}
 
-	getAll = (config?: AxiosProxyConfig) => {
+	getAll = (config?: AxiosRequestConfig) => {
 		return axiosInstance
 			.get<T[]>(this.endpoint, config)
 			.then((res) => res.data);
