@@ -1,7 +1,8 @@
 import { createBrowserRouter, Form } from "react-router-dom";
 import Layout from "./components/Layout";
-import Products from "./components/products";
+import Products from "./components/Products";
 import Details from "./components/Details";
+import Forms from "./components/Forms";
 
 const router = createBrowserRouter([
 	{
@@ -10,7 +11,7 @@ const router = createBrowserRouter([
 		children: [
 			{ index: true, element: <Products /> },
 			{ path: "details", element: <Details /> },
-			{ path: "form", element: <Form /> },
+			{ path: "form", element: <Forms /> },
 		],
 	},
 ]);
