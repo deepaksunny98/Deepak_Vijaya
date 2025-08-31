@@ -6,7 +6,7 @@ import Alert from "./Alert";
 const Products = () => {
 	const [page, setPage] = useState(1);
 	const pageSize = 8;
-	const { data: products, error, isLoading } = useProducts({ page, pageSize });
+	const { data: products, error, isLoading } = useProducts();
 
 	if (isLoading) return <Spinner />;
 

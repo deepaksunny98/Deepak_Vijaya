@@ -5,6 +5,7 @@ import useAddProduct from "../hooks/useAddProduct";
 import Alert from "./Alert";
 import useCategories from "../hooks/useCategories";
 import Dropdown from "./Dropdown";
+import { useNavigate } from "react-router-dom";
 
 const schema = z.object({
 	title: z.string().min(3, { message: "Title must be 3 characters" }),
@@ -32,6 +33,8 @@ const Forms = () => {
 		formState: { errors },
 	} = useForm<ProductFormData>({ resolver: zodResolver(schema) });
 
+	const navigate = useNavigate();
+
 	const addProduct = useAddProduct();
 
 	const { data } = useCategories();
@@ -52,6 +55,7 @@ const Forms = () => {
 						image: data.image,
 						category: data.category,
 					});
+					navigate("/details");
 					reset();
 				})}
 			>
@@ -118,6 +122,7 @@ const Forms = () => {
 						<Dropdown
 							{...field} // Pass field props like value, onChange, etc.
 							data={data}
+							onSelect={() => {}}
 						/>
 					)}
 				/>

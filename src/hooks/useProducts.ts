@@ -3,19 +3,18 @@ import { CACHE_KEY_PRODUCTS } from "../Constant";
 import productService, { Products } from "../services/productService";
 
 interface Query {
-	page: number;
-	pageSize: number;
+	sortOrder?: string;
+	category?: string | boolean;
 }
 
-const useProducts = (query: Query) => {
+const useProducts = (query?: Query) => {
 	return useQuery<Products[], Error>({
-		queryKey: [CACHE_KEY_PRODUCTS],
+		queryKey: query ? [CACHE_KEY_PRODUCTS, query] : [CACHE_KEY_PRODUCTS],
 		queryFn: () =>
 			productService.getAll({
-				// params: {
-				// 	start: (query.page - 1) * query.pageSize,
-				// 	limit: query.pageSize,
-				// },
+				params: {
+					sort: query?.sortOrder || "",
+				},
 			}),
 		staleTime: 10 * 1000,
 	});
